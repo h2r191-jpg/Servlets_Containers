@@ -1,4 +1,59 @@
-package PACKAGE_NAME;
+package org.example.servlet;
 
-public class MainServlet {
+import org.example.controller.PostController;
+import org.example.repository.PostRepository;
+import org.example.service.PostService;
+import org.example.util.RoutingUtils;
+
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+
+public class MainServlet extends HttpServlet {
+    private PostController controller;
+
+    @Override
+    public void init() {
+        controller = new PostController(
+                new PostService(new PostRepository()));
+    }
+
+    @Override
+    protected void service(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+// Убираем контекст приложения из пути
+        final var path = req.getRequestURI().replaceFirst(req.getContextPath(), "");
+        final var method = req.getMethod();
+
+        if ("GET".equals(method)) {
+            if (RoutingUtils.API_POSTS.equals(path)) {
+                controller.all(resp);
+                return;
+            }
+            if (path.matches(RoutingUtils.API_POSTS_ID_REGEX)) {
+                final var id = extractId(path);
+                controller.getById(id, resp);
+                return;
+            }
+        } else if ("POST".equals(method)) {
+            if (RoutingUtils.API_POSTS.equals(path)) {
+                controller.save(req.getReader(), resp);
+                return;
+            }
+        } else if ("DELETE".equals(method)) {
+            if (path.matches(RoutingUtils.API_POSTS_ID_REGEX)) {
+                final var id = extractId(path);
+                controller.removeById(id, resp);
+                return;
+            }
+        }
+
+        resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+    }
+
+    private long extractId(String path) {
+
+        return Long.parseLong(path.substring(path.lastIndexOf('/') + 1));
+    }
 }
