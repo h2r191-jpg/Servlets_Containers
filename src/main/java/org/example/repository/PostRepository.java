@@ -12,10 +12,12 @@ public class PostRepository {
     private final AtomicLong idGenerator = new AtomicLong(1);
 
     public Map<Long, Post> all() {
+
         return Map.copyOf(posts);
     }
 
     public Post getById(long id) {
+
         return posts.get(id);
     }
 
@@ -36,6 +38,7 @@ public class PostRepository {
     }
 
     public boolean removeById(long id) {
+
         return posts.remove(id) != null;
     }
 }
