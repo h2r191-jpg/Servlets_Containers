@@ -2,9 +2,10 @@ package org.example.service;
 
 import org.example.model.Post;
 import org.example.repository.PostRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.Map;
-
+@Service
 public class PostService {
     private final PostRepository repository;
 

@@ -2,12 +2,14 @@ package org.example.controller;
 
 import com.google.gson.Gson;
 import org.example.service.PostService;
+import org.springframework.stereotype.Controller;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+@Controller
 public class PostController {
 	private static final String APPLICATION_JSON = "application/json;charset=UTF-8";
 	private final PostService service;
