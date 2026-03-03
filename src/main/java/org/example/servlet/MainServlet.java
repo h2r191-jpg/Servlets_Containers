@@ -10,7 +10,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-
 public class MainServlet extends HttpServlet {
     private PostController controller;
 
@@ -22,7 +21,7 @@ public class MainServlet extends HttpServlet {
 
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-// Убираем контекст приложения из пути
+        // Убираем контекст приложения из пути
         final var path = req.getRequestURI().replaceFirst(req.getContextPath(), "");
         final var method = req.getMethod();
 
@@ -53,7 +52,6 @@ public class MainServlet extends HttpServlet {
     }
 
     private long extractId(String path) {
-
         return Long.parseLong(path.substring(path.lastIndexOf('/') + 1));
     }
 }
